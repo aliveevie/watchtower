@@ -1,0 +1,49 @@
+# env
+.env
+.env.*
+!.env.example
+.env.vercel.template
+
+# vercel
+.vercel/
+scripts/
+
+# deps
+node_modules/
+.pnpm-store/
+
+# build
+dist/
+build/
+out/
+cache/
+cache_forge/
+.vite/
+.next/
+.turbo/
+.vercel/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# foundry
+broadcast/
+*/broadcast/
+lib/forge-std/
+lib/openzeppelin-contracts/
+lib/solady/
+
+# subgraph
+subgraph/generated/
+subgraph/build/
+
+# editor
+.vscode/
+.idea/
+.DS_Store
+
+# misc
+*.tsbuildinfo
+coverage/
