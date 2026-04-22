@@ -1,0 +1,24 @@
+{
+  "name": "watchtower",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autonomous security agent that watches x402 services and rewrites other agents' on-chain spending rules on Kite AI.",
+  "packageManager": "pnpm@10.18.3",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "dev:agent": "pnpm --filter agent dev",
+    "build:agent": "pnpm --filter agent build",
+    "build:sdk": "pnpm --filter sdk build",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test -vvv",
+    "contracts:deploy": "cd contracts && forge script script/Deploy.s.sol --rpc-url $KITE_RPC_URL --broadcast",
+    "subgraph:deploy": "cd subgraph && goldsky subgraph deploy watchtower/1.0.0 --path ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@watchtower/agent": "workspace:*"
+  }
+}
