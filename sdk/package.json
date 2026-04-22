@@ -1,0 +1,23 @@
+{
+  "name": "@watchtower/sdk",
+  "version": "0.1.0",
+  "description": "Subscribe your ClientAgentVault to Watchtower in one line.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "viem": "^2.21.57"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
