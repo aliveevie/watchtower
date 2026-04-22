@@ -1,0 +1,58 @@
+specVersion: 1.0.0
+description: Watchtower — autonomous x402 monitoring and rule enforcement on Kite AI.
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: WatchtowerRegistry
+    network: kite-ai-testnet
+    source:
+      address: "0xB9630e6a529608484D7f24C9b8C9B30e0d81d003"
+      abi: WatchtowerRegistry
+      startBlock: 20965905
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - VaultSubscription
+      abis:
+        - name: WatchtowerRegistry
+          file: ./abis/WatchtowerRegistry.json
+      eventHandlers:
+        - event: Subscribed(indexed address,indexed address,indexed bytes32,uint64)
+          handler: handleSubscribed
+        - event: Unsubscribed(indexed address,indexed address,uint64)
+          handler: handleUnsubscribed
+        - event: PolicyChanged(indexed address,indexed bytes32,indexed bytes32)
+          handler: handlePolicyChanged
+      file: ./src/registry.ts
+  - kind: ethereum
+    name: WatchtowerAttestor
+    network: kite-ai-testnet
+    source:
+      address: "0xd9E3b8D695A0847EF5fa2b5f23A6089c83C94afA"
+      abi: WatchtowerAttestor
+      startBlock: 20965909
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Probe
+        - Anomaly
+        - RuleChangeProposal
+        - RuleChangeExecution
+      abis:
+        - name: WatchtowerAttestor
+          file: ./abis/WatchtowerAttestor.json
+      eventHandlers:
+        - event: ProbeExecuted(indexed address,string,uint256,uint16,uint256,bool,uint64)
+          handler: handleProbeExecuted
+        - event: AnomalyDetected(indexed address,string,uint8,string,uint64)
+          handler: handleAnomalyDetected
+        - event: RuleChangeProposed(indexed address,indexed address,uint256,uint256,string,uint64)
+          handler: handleRuleChangeProposed
+        - event: RuleChangeExecuted(indexed address,indexed bytes32,address,uint64)
+          handler: handleRuleChangeExecuted
+      file: ./src/attestor.ts

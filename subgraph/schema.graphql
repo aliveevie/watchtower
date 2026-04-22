@@ -1,0 +1,78 @@
+"""
+A vault that has opted in to Watchtower monitoring. One per ClientAgentVault
+proxy. Mutable: policy and active flag can change over its lifetime.
+"""
+type VaultSubscription @entity {
+  id: Bytes! # vault address, bytes20 right-padded
+  vault: Bytes!
+  owner: Bytes!
+  policyId: Bytes!
+  subscribedAt: BigInt!
+  unsubscribedAt: BigInt
+  active: Boolean!
+  updatedAt: BigInt!
+  createdTxHash: Bytes!
+}
+
+"""
+A single x402 paid probe from the Watchtower agent to a service named in
+one of the vault's targetProviders. Immutable once emitted.
+"""
+type Probe @entity(immutable: true) {
+  id: Bytes! # txHash concatenated with logIndex
+  vault: Bytes!
+  service: String!
+  latencyMs: BigInt!
+  httpStatus: Int!
+  costWei: BigInt!
+  schemaValid: Boolean!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+"""
+An LLM-classified anomaly derived from one or more recent probes. Severity
+0=OK, 1=WARN, 2=DEGRADED, 3=FROZEN.
+"""
+type Anomaly @entity(immutable: true) {
+  id: Bytes!
+  vault: Bytes!
+  service: String!
+  severity: Int!
+  reason: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+"""
+Rule-change intent emitted by the Policy FSM before the Rule Executor
+submits a UserOperation. Pairs 1:1 with a RuleChangeExecution (or not, if
+the UserOp failed).
+"""
+type RuleChangeProposal @entity(immutable: true) {
+  id: Bytes!
+  vault: Bytes!
+  targetProvider: Bytes!
+  oldBudget: BigInt!
+  newBudget: BigInt!
+  reason: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+"""
+Confirmation that a RuleChangeProposal was executed via the AA SDK.
+Carries the UserOp hash for cross-reference with the bundler.
+"""
+type RuleChangeExecution @entity(immutable: true) {
+  id: Bytes!
+  vault: Bytes!
+  targetProvider: Bytes!
+  userOpHash: Bytes!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
