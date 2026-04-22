@@ -168,6 +168,51 @@ watchtower
 
 ---
 
+## Local Development
+
+**Prerequisites** — Node.js `>= 20`, [pnpm](https://pnpm.io) `10.x`, [Foundry](https://getfoundry.sh) (for contract work), and an OpenAI API key.
+
+**1. Clone and install**
+
+```bash
+git clone https://github.com/aliveevie/watchtower.git
+cd watchtower
+pnpm install
+```
+
+**2. Configure environment**
+
+Copy the example file and fill in the required values. All keys are documented inline.
+
+```bash
+cp .env.example .env
+```
+
+At minimum you need: `KITE_RPC_URL`, `KITE_CHAIN_ID`, `WATCHTOWER_REGISTRY`, `WATCHTOWER_ATTESTOR`, `WATCHTOWER_EOA_PRIVATE_KEY`, `GOLDSKY_SUBGRAPH_URL`, and `OPENAI_API_KEY`. For the demo loop also set `DECOY_WEATHER_SERVICE`, `DECOY_PROVIDER_HASH`, and `DEMO_VAULT_ADDRESS`.
+
+**3. Build the workspace**
+
+```bash
+pnpm --filter @watchtower/sdk build
+pnpm --filter @watchtower/agent build
+```
+
+**4. Run the pieces**
+
+| Task | Command |
+|---|---|
+| Compile and test contracts | `pnpm contracts:build && pnpm contracts:test` |
+| Run one agent tick against live subgraph state | `pnpm --filter @watchtower/agent tick` |
+| Start the dashboard at `http://localhost:5173` | `pnpm --filter @watchtower/web dev` |
+| Run the decoy x402 service locally | `pnpm --filter @watchtower/decoy dev` |
+| Deploy the subgraph (requires Goldsky CLI auth) | `pnpm subgraph:deploy` |
+
+**5. Verify end to end**
+
+With the dashboard running locally and a vault subscribed on testnet, invoking the agent tick command should produce a new row in the anomaly feed within a few seconds — confirming that the probe reached the decoy, the classifier labelled it, and the Attestor emitted an event that the subgraph indexed.
+
+---
+
 ## Security Model
 
 Watchtower operates under three invariants that together give the system its guarantees:
